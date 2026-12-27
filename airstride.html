@@ -20,7 +20,11 @@ p{max-width:56ch}
 .num{font-size:6rem;color:var(--coral)}
 .num small{font-size:2rem}
 svg{width:100%;height:auto;display:block;margin:1rem 0}
-input{width:100%;accent-color:var(--coral)}
+form{display:grid;gap:1rem;max-width:30rem}
+input,select,button{font:inherit;padding:.6rem;border:2px solid var(--navy);width:100%}
+.check input{width:auto}
+button{background:var(--navy);color:#fff;font-weight:600;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.runner{display:none}}
 .note{font-size:.9rem;opacity:.8;margin-top:1rem}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1rem 3rem;padding:3.5rem 0 0}
 footer{padding:3rem 0 2rem;font-size:.9rem}
@@ -31,41 +35,66 @@ footer{padding:3rem 0 2rem;font-size:.9rem}
 <header class="hero"><div class="wrap">
   <nav><a href="index.html">Back to Nisotopes</a><span>AirStride, provided by Nisotopes.com</span></nav>
   <h1>Know the air you breathe when you’re breathing heaviest</h1>
-  <p>AirStride VOC-1 is a wearable for runners, now in development, that tracks volatile organic compounds (VOCs) along your route.</p>
+  <p>VOCs are invisible fumes and gases from traffic, smoke and urban environments. AirStride VOC-1, now in development, senses changes in them as you run.</p>
+  <p><a href="#beta"><strong>Join the Early Run Club</strong></a></p>
+  <figure style="margin:2.5rem 0 0;text-align:center">
+  <svg viewBox="0 0 440 340" style="max-width:34rem;margin:auto" role="img" aria-label="Concept drawing of a clip-on AirStride VOC sensor">
+    <defs><linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c4796"/><stop offset="1" stop-color="#0e1c48"/></linearGradient></defs>
+    <ellipse cx="220" cy="315" rx="125" ry="12" fill="#14265c" opacity=".15"/>
+    <rect x="186" y="18" width="68" height="70" rx="20" fill="#ff6b4a"/>
+    <rect x="203" y="34" width="34" height="34" rx="10" fill="#dff1fb"/>
+    <rect x="110" y="60" width="220" height="240" rx="62" fill="url(#shell)"/>
+    <rect x="124" y="74" width="192" height="212" rx="50" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3"/>
+    <g fill="#08112f"><rect x="150" y="92" width="12" height="62" rx="6"/><rect x="176" y="92" width="12" height="62" rx="6"/><rect x="202" y="92" width="12" height="62" rx="6"/><rect x="228" y="92" width="12" height="62" rx="6"/><rect x="254" y="92" width="12" height="62" rx="6"/></g>
+    <circle cx="220" cy="202" r="14" fill="#ff6b4a"/>
+    <text x="220" y="255" text-anchor="middle" fill="#fff" font-family="Arial" font-size="26" font-weight="bold">AirStride</text>
+    <text x="220" y="277" text-anchor="middle" fill="#dff1fb" font-family="Arial" font-size="14">VOC-1</text>
+  </svg>
+  <figcaption style="font-size:.9rem">Concept illustration. The final device may look different.</figcaption>
+  </figure>
 </div></header>
 <main>
 <section class="run"><div class="wrap">
-  <h2>Follow an example 5 km run</h2>
-  <div class="num" aria-live="polite"><span id="voc">110</span> <small>ppb total VOC</small></div>
-  <p id="place">0.0 km, park path</p>
-  <svg viewBox="0 0 500 140" role="img" aria-label="Example VOC levels, peaking on the main road">
-    <path d="M0 122 C80 122 110 108 160 96 S240 16 285 20 S340 92 385 100 S450 122 500 118" fill="none" stroke="#dff1fb" stroke-width="4"/>
-    <circle id="dot" cx="0" cy="122" r="9" fill="#ff6b4a"/>
+  <h2>See your route change from green to red</h2>
+  <svg viewBox="0 0 500 260" role="img" aria-label="Example map of a run loop, green in the park and red on the main road">
+    <g stroke="#fff" stroke-opacity=".15" stroke-width="10" fill="none"><path d="M0 60H500M0 200H500M110 0V260M390 0V260"/></g>
+    <g fill="none" stroke-width="9" stroke-linecap="round">
+      <path stroke="#4ecb8f" d="M110 200V60H250"/><path stroke="#f5b942" d="M250 60H330"/>
+      <path stroke="#ff4d3d" d="M330 60H390V150"/><path stroke="#f5b942" d="M390 150V200"/><path stroke="#4ecb8f" d="M390 200H110"/>
+    </g>
+    <circle class="runner" r="10" fill="#fff"><animateMotion dur="10s" repeatCount="indefinite" path="M110 200V60H390V200Z"/></circle>
   </svg>
-  <input type="range" id="km" min="0" max="500" value="0" aria-label="Distance along example run">
-  <p class="note">Illustrative values, not device measurements.</p>
+  <p class="note">Green: lower VOC index. Red: higher. Illustrative route, not device measurements.</p>
 </div></section>
 <div class="wrap row">
   <section><h2>Why it matters on a run</h2><p>Hard running pulls far more air into your lungs than resting does. You may check pace, heart rate and weather, but probably not the VOCs at street level.</p></section>
-  <section><h2>What it’s designed to show</h2><p>Where total VOC levels rose during your run, and how routes and times of day compare. It is not designed to identify individual compounds.</p></section>
+  <section><h2>What it’s designed to show</h2><p>Where the VOC index rose during your run, and how routes and times of day compare. It is not designed to identify individual compounds.</p></section>
 </div>
+<section class="wrap" id="beta" style="padding-top:3.5rem">
+  <h2>Join the Early Run Club</h2>
+  <form id="form">
+    <label>Email<input type="email" name="email" required></label>
+    <label>Where do you run?<select name="where" required><option value="">Choose one</option><option>City</option><option>Trail</option><option>Both</option></select></label>
+    <label>Which air bothers you most on a run?<select name="air" required><option value="">Choose one</option><option>Traffic fumes</option><option>Smoke</option><option>Industrial or chemical smells</option><option>Something else</option><option>Nothing in particular</option></select></label>
+    <label class="check"><input type="checkbox" required> You may store these answers and email me about the AirStride beta.</label>
+    <button>Join the beta</button>
+  </form>
+  <p id="status" role="status"></p>
+</section>
 </main>
 <footer class="wrap">AirStride is a concept in development, not a medical or safety device.</footer>
 <script>
-const path=document.querySelector("path"), length=path.getTotalLength();
-km.oninput=()=>{
-  const x=Number(km.value);
-  let low=0, high=length;
-  for(let i=0;i<20;i++){
-    const mid=(low+high)/2;
-    path.getPointAtLength(mid).x<x ? low=mid : high=mid;
-  }
-  const y=path.getPointAtLength(low).y;
-  dot.setAttribute("cx",x);
-  dot.setAttribute("cy",y);
-  voc.textContent=Math.round((110+(122-y)*4)/10)*10;
-  const name=x<150?"park path":x<230?"side street":x<330?"main road":x<380?"side street":"riverside";
-  place.textContent=(x/100).toFixed(1)+" km, "+name;
+// Paste your form service address here.
+const FORM_URL="";
+form.onsubmit=async e=>{
+  e.preventDefault();
+  const say=t=>document.getElementById("status").textContent=t;
+  if(!FORM_URL) return say("Signups aren’t open yet. Your answers were not sent.");
+  try{
+    const r=await fetch(FORM_URL,{method:"POST",body:new FormData(form),headers:{Accept:"application/json"}});
+    if(!r.ok) throw 0;
+    form.reset(); say("You’re on the list.");
+  }catch{ say("That didn’t send. Please try again."); }
 };
 </script>
 </body>
