@@ -4,51 +4,69 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AirStride, provided by Nisotopes.com</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap">
 <style>
+:root{--navy:#14265c;--coral:#ff6b4a;--sky:#dff1fb}
 *{box-sizing:border-box;margin:0}
-body{background:#eef4f7;color:#10243a;font:1.05rem/1.6 Barlow,Arial,sans-serif}
-nav,section,footer{max-width:62rem;margin:auto;padding:1.5rem}
-a{color:#1256d6}
-h1,h2,#voc{font-family:'Barlow Condensed','Arial Narrow',sans-serif;line-height:1.05}
-h1{font-size:clamp(2.6rem,8vw,4.8rem);max-width:15ch;margin:1.5rem 0 .5rem}
-h2{font-size:2.2rem;margin-bottom:.75rem}
-p{max-width:62ch;margin-bottom:.75rem}
-.run{background:#fff;padding:1.5rem;border-top:6px solid #1256d6;margin-top:2rem}
-#voc{font-size:4.5rem}
-input{width:100%;accent-color:#1256d6}
-:focus-visible{outline:3px solid #1256d6;outline-offset:2px}
+body{background:#fff;color:var(--navy);font:1.1rem/1.6 Figtree,Arial,sans-serif}
+.wrap{max-width:64rem;margin:auto;padding:0 1.5rem}
+.hero{background:var(--sky);padding:1.5rem 0 3.5rem}
+nav{display:flex;justify-content:space-between;gap:1rem;font-weight:600}
+a{color:inherit}
+h1,h2,.num{font-family:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;line-height:.95}
+h1{font-size:clamp(3.4rem,10vw,7rem);max-width:12ch;margin:3rem 0 1rem}
+h2{font-size:2.8rem;margin-bottom:.75rem}
+p{max-width:56ch}
+.run{background:var(--navy);color:#fff;padding:3rem 0}
+.num{font-size:6rem;color:var(--coral)}
+.num small{font-size:2rem}
+svg{width:100%;height:auto;display:block;margin:1rem 0}
+input{width:100%;accent-color:var(--coral)}
+.note{font-size:.9rem;opacity:.8;margin-top:1rem}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1rem 3rem;padding:3.5rem 0 0}
+footer{padding:3rem 0 2rem;font-size:.9rem}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 </style>
 </head>
 <body>
-<nav><a href="index.html">Back to Nisotopes</a></nav>
-<section>
-  <p><strong>AirStride</strong>, provided by Nisotopes.com</p>
+<header class="hero"><div class="wrap">
+  <nav><a href="index.html">Back to Nisotopes</a><span>AirStride, provided by Nisotopes.com</span></nav>
   <h1>Know the air you breathe when you’re breathing heaviest</h1>
   <p>AirStride VOC-1 is a wearable for runners, now in development, that tracks volatile organic compounds (VOCs) along your route.</p>
-  <div class="run">
-    <p>Drag to move along an example 5 km run.</p>
-    <input type="range" id="km" min="0" max="50" value="0" aria-label="Distance along example run">
-    <div id="voc" aria-live="polite">110 ppb</div>
-    <p id="place">0.0 km, park path</p>
-    <p><small>Illustrative total VOC values, not device measurements.</small></p>
-  </div>
-</section>
-<section>
-  <h2>Why it matters on a run</h2>
-  <p>Hard running pulls far more air into your lungs than resting does. You may check pace, heart rate and weather, but probably not the VOCs at street level.</p>
-</section>
-<section>
-  <h2>What it’s designed to show</h2>
-  <p>Where total VOC levels rose during your run, and how routes and times of day compare. It is not designed to identify individual compounds.</p>
-</section>
-<footer><small>AirStride is a concept in development, not a medical or safety device.</small></footer>
+</div></header>
+<main>
+<section class="run"><div class="wrap">
+  <h2>Follow an example 5 km run</h2>
+  <div class="num" aria-live="polite"><span id="voc">110</span> <small>ppb total VOC</small></div>
+  <p id="place">0.0 km, park path</p>
+  <svg viewBox="0 0 500 140" role="img" aria-label="Example VOC levels, peaking on the main road">
+    <path d="M0 122 C80 122 110 108 160 96 S240 16 285 20 S340 92 385 100 S450 122 500 118" fill="none" stroke="#dff1fb" stroke-width="4"/>
+    <circle id="dot" cx="0" cy="122" r="9" fill="#ff6b4a"/>
+  </svg>
+  <input type="range" id="km" min="0" max="500" value="0" aria-label="Distance along example run">
+  <p class="note">Illustrative values, not device measurements.</p>
+</div></section>
+<div class="wrap row">
+  <section><h2>Why it matters on a run</h2><p>Hard running pulls far more air into your lungs than resting does. You may check pace, heart rate and weather, but probably not the VOCs at street level.</p></section>
+  <section><h2>What it’s designed to show</h2><p>Where total VOC levels rose during your run, and how routes and times of day compare. It is not designed to identify individual compounds.</p></section>
+</div>
+</main>
+<footer class="wrap">AirStride is a concept in development, not a medical or safety device.</footer>
 <script>
-const zones=[[15,110,"park path"],[23,240,"side street"],[33,520,"main road"],[38,260,"side street"],[51,120,"riverside"]];
+const path=document.querySelector("path"), length=path.getTotalLength();
 km.oninput=()=>{
-  const [,v,name]=zones.find(z=>km.value<z[0]);
-  voc.textContent=v+" ppb";
-  place.textContent=(km.value/10).toFixed(1)+" km, "+name;
+  const x=Number(km.value);
+  let low=0, high=length;
+  for(let i=0;i<20;i++){
+    const mid=(low+high)/2;
+    path.getPointAtLength(mid).x<x ? low=mid : high=mid;
+  }
+  const y=path.getPointAtLength(low).y;
+  dot.setAttribute("cx",x);
+  dot.setAttribute("cy",y);
+  voc.textContent=Math.round((110+(122-y)*4)/10)*10;
+  const name=x<150?"park path":x<230?"side street":x<330?"main road":x<380?"side street":"riverside";
+  place.textContent=(x/100).toFixed(1)+" km, "+name;
 };
 </script>
 </body>
