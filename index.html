@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="logo.svg">
-<title>Nisotopes | LC-MS/MS consulting</title>
+<title>Nisotopes | Lab automation and data evaluation</title>
 <style>
 :root{--dark:#06120d;--green:#35e08a;--paper:#f4f6f5;--ink:#0d1f17}
 *{box-sizing:border-box;margin:0}
@@ -13,6 +13,7 @@ body{background:var(--paper);color:var(--ink);font:1.05rem/1.6 system-ui,-apple-
 .wrap{max-width:70rem;margin:auto;padding:0 1.5rem}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.links{display:flex;gap:1.5rem;align-items:center}
 .hero{background:radial-gradient(circle at 80% 30%,#10402a,var(--dark) 55%);color:#fff;padding-bottom:4rem}
 nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1rem;padding-bottom:4rem}
 .brand{display:flex;align-items:center;gap:.6rem;font-weight:700}
@@ -38,11 +39,11 @@ footer{background:var(--dark);color:#fff;margin-top:4.5rem;padding:3.5rem 0}
 </head>
 <body>
 <header class="hero"><div class="wrap">
-  <nav><span class="brand"><img src="logo.svg" alt="">Nisotopes</span><a class="btn" href="#contact">Get in touch</a></nav>
+  <nav><span class="brand"><img src="logo.svg" alt="">Nisotopes</span><span class="links"><a href="#tools">Tools</a><a class="btn" href="#contact">Get in touch</a></span></nav>
   <div class="split">
     <div>
-      <h1>Mass spectrometry results you can rely on</h1>
-      <p class="lead">LC-MS/MS methods and stable isotope dilution analysis for food, natural product and research labs, backed by 15 years of mass spectrometry experience.</p>
+      <h1>Automate the lab work. Decide sooner.</h1>
+      <p class="lead">Lab workflow automation and automated data evaluation for companies, built on 15 years of mass spectrometry experience.</p>
       <a class="btn" href="#services">See services</a>
     </div>
     <svg viewBox="0 0 440 260" role="img" aria-label="Stylized chromatogram with an analyte and internal standard peak">
@@ -54,20 +55,24 @@ footer{background:var(--dark);color:#fff;margin-top:4.5rem;padding:3.5rem 0}
 </div></header>
 <main class="wrap">
 <section id="services"><h2>How I can help</h2><div class="grid">
-  <article class="card"><h3>Method development and quantification</h3><p>Targeted LC-MS/MS methods: sample preparation, chromatography, transitions, isotope-labeled internal standards and a validation plan.</p></article>
-  <article class="card"><h3>Troubleshooting and data review</h3><p>A second look at chromatograms, calibration and quality controls, with likely causes and next tests.</p></article>
-  <article class="card"><h3>Metabolites and unknowns</h3><p>High-resolution MS identification and non-targeted data review, stating how certain each assignment is.</p></article>
-  <article class="card"><h3>Writing and training</h3><p>Method write-ups, application notes, technical review and short courses for lab staff.</p></article>
+  <article class="card"><h3>Lab workflow automation</h3><p>Map your process, find the manual bottlenecks and script the repetitive steps, from liquid handling to sample tracking.</p></article>
+  <article class="card"><h3>Automated data evaluation</h3><p>Turn raw instrument exports into checked calculations, flagged outliers and clear reports, so your team can decide sooner.</p></article>
+  <article class="card"><h3>LC-MS/MS methods</h3><p>Method development, stable isotope dilution, troubleshooting and metabolite identification.</p></article>
+  <article class="card"><h3>Writing and training</h3><p>Method documentation, technical review and short courses so your team can run what we build.</p></article>
 </div></section>
 <section class="split"><h2>Sound familiar?</h2><ul class="signs">
-  <li>Results drift or disagree with another lab.</li><li>Matrix effects spoil quantification.</li><li>You can’t confidently identify a peak.</li><li>You have the instrument but no time to develop the method.</li>
+  <li>Data gets copied by hand between instruments and spreadsheets.</li><li>Results wait days for someone to evaluate them.</li><li>Pipetting and sample lists eat your team’s time.</li><li>Different people get different answers from the same data.</li>
 </ul></section>
 <section><h2>How a project works</h2><ol class="grid steps">
-  <li>Describe your samples, compounds and the decision the results must support.</li>
+  <li>Show me the current workflow and the decision it should support.</li>
   <li>Receive a written scope, price and timeline.</li>
-  <li>Lab work happens in your laboratory or a partner laboratory.</li>
-  <li>Get a report that explains the results and their limits.</li>
+  <li>We test the automation on your data and compare it with your manual results.</li>
+  <li>Your team gets the scripts, documentation and training.</li>
 </ol></section>
+<section id="tools"><h2>Free tools</h2><div class="grid">
+  <a class="card" href="calculator.html"><h3>IDMS calculator →</h3><p>Build a calibration curve and quantify unknowns.</p></a>
+  <a class="card" href="smiles.html"><h3>Chemistry engine →</h3><p>Convert SMILES and peptide sequences to mass and view structures.</p></a>
+</div></section>
 </main>
 <footer id="contact"><div class="wrap"><h2>Let’s talk about your samples</h2><p>Contact details are coming soon.</p><p style="margin-top:2rem"><a href="airstride.html">AirStride, a running wearable in development →</a></p></div></footer>
 </body>
