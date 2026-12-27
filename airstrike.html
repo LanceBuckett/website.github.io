@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AirStride, provided by Nisotopes.com</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#eef4f7;color:#10243a;font:1.05rem/1.6 Barlow,Arial,sans-serif}
+nav,section,footer{max-width:62rem;margin:auto;padding:1.5rem}
+a{color:#1256d6}
+h1,h2,#voc{font-family:'Barlow Condensed','Arial Narrow',sans-serif;line-height:1.05}
+h1{font-size:clamp(2.6rem,8vw,4.8rem);max-width:15ch;margin:1.5rem 0 .5rem}
+h2{font-size:2.2rem;margin-bottom:.75rem}
+p{max-width:62ch;margin-bottom:.75rem}
+.run{background:#fff;padding:1.5rem;border-top:6px solid #1256d6;margin-top:2rem}
+#voc{font-size:4.5rem}
+input{width:100%;accent-color:#1256d6}
+:focus-visible{outline:3px solid #1256d6;outline-offset:2px}
+</style>
+</head>
+<body>
+<nav><a href="index.html">Back to Nisotopes</a></nav>
+<section>
+  <p><strong>AirStride</strong>, provided by Nisotopes.com</p>
+  <h1>Know the air you breathe when you’re breathing heaviest</h1>
+  <p>AirStride VOC-1 is a wearable for runners, now in development, that tracks volatile organic compounds (VOCs) along your route.</p>
+  <div class="run">
+    <p>Drag to move along an example 5 km run.</p>
+    <input type="range" id="km" min="0" max="50" value="0" aria-label="Distance along example run">
+    <div id="voc" aria-live="polite">110 ppb</div>
+    <p id="place">0.0 km, park path</p>
+    <p><small>Illustrative total VOC values, not device measurements.</small></p>
+  </div>
+</section>
+<section>
+  <h2>Why it matters on a run</h2>
+  <p>Hard running pulls far more air into your lungs than resting does. You may check pace, heart rate and weather, but probably not the VOCs at street level.</p>
+</section>
+<section>
+  <h2>What it’s designed to show</h2>
+  <p>Where total VOC levels rose during your run, and how routes and times of day compare. It is not designed to identify individual compounds.</p>
+</section>
+<footer><small>AirStride is a concept in development, not a medical or safety device.</small></footer>
+<script>
+const zones=[[15,110,"park path"],[23,240,"side street"],[33,520,"main road"],[38,260,"side street"],[51,120,"riverside"]];
+km.oninput=()=>{
+  const [,v,name]=zones.find(z=>km.value<z[0]);
+  voc.textContent=v+" ppb";
+  place.textContent=(km.value/10).toFixed(1)+" km, "+name;
+};
+</script>
+</body>
+</html>
