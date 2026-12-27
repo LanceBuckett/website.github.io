@@ -470,5 +470,5 @@ window.handleFormSubmit = function(event) {
     if (successBox) {
         successBox.style.display = 'block';
     }
-    event.target.reset();
+    
 }
