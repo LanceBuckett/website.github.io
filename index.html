@@ -5,54 +5,69 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nisotopes | LC-MS/MS consulting</title>
 <style>
-body{margin:0;background:#fff;color:#14265c;font:1.1rem/1.6 Arial,sans-serif}
-main{max-width:46rem;margin:auto;padding:1.5rem}
-a{color:#1256d6}
-h1{font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.1}
-h2{margin-top:2.5rem;border-top:2px solid #14265c;padding-top:1rem}
-body{background:#f3f7f5;color:#14261f}
-header{background:#000;color:#fff;display:flex;align-items:center;gap:.75rem;padding:.75rem max(1.5rem,calc((100% - 46rem)/2));font-weight:bold;font-size:1.3rem}
-header img{width:52px;height:auto}
-.hero{display:block;width:100%;height:auto;border-radius:12px}
-figure{margin:1.5rem 0}figcaption{font-size:.8rem}
-a{color:#1f6f43}
-h1{color:#14532d}
-h2{border-top:0;border-left:5px solid #2e7d4f;padding:0 0 0 .75rem;font-size:1.35rem}
+:root{--dark:#06120d;--green:#35e08a;--paper:#f4f6f5;--ink:#0d1f17}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:1.05rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:70rem;margin:auto;padding:0 1.5rem}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.hero{background:radial-gradient(circle at 80% 30%,#10402a,var(--dark) 55%);color:#fff;padding-bottom:4rem}
+nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1rem;padding-bottom:4rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700}
+.brand img{width:40px;height:auto}
+.btn{display:inline-block;background:var(--green);color:var(--dark);padding:.7rem 1.3rem;border-radius:99px;font-weight:700}
+.split,.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr));align-items:center}
+h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.035em;margin-bottom:1.25rem}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.025em;line-height:1.1;margin-bottom:1.5rem}
+h3{line-height:1.25;margin-bottom:.5rem}
+.lead{color:#bcd3c7;max-width:34rem;margin-bottom:2rem}
+svg{width:100%;height:auto}
+section{padding:4.5rem 0 0}
+.grid{align-items:stretch}
+.card{background:#fff;border:1px solid #dde5e1;border-radius:20px;padding:1.75rem}
+.card:first-child{background:var(--dark);color:#fff}
+.signs{list-style:none;padding:0}
+.signs li{border-top:1px solid #c9d5cf;padding:1rem 0;font-size:1.25rem}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:block;font-size:2.5rem;font-weight:800;color:#168a50}
+footer{background:var(--dark);color:#fff;margin-top:4.5rem;padding:3.5rem 0}
 </style>
 </head>
 <body>
-<header><img src="assets/images/logo.png" alt="">Nisotopes</header>
-<main>
-<a href="airstride.html">AirStride, a running wearable in development</a>
-<h1>LC-MS/MS methods and stable isotope dilution analysis</h1>
-<p>15 years of experience in mass spectrometry. Consulting for food, natural product and research labs that need reliable numbers from complex samples.</p>
-<figure><img class="hero" src="assets/images/qualify.png" alt="Screens, documents and lab equipment on a bench"><figcaption>Illustrative image.</figcaption></figure>
-<h2>When to get in touch</h2>
-<ul>
-<li>A method gives results that drift, scatter or disagree with another lab.</li>
-<li>Matrix effects make quantification unreliable.</li>
-<li>You see peaks or metabolites you can’t confidently identify.</li>
-<li>Your team has the instrument but not the time to develop a method.</li>
-</ul>
-<h2>Method development and quantification</h2>
-<p>Targeted LC-MS/MS methods for compounds in food, plant and biological samples. Work can cover sample preparation, chromatography, transition selection, isotope-labeled internal standards and a validation plan for linearity, detection limits, precision and recovery.</p>
-<h2>Troubleshooting and data review</h2>
-<p>A second look at chromatograms, calibration, quality controls and processing settings, with a short written account of likely causes and what to test next.</p>
-<h2>Metabolites and unknowns</h2>
-<p>Metabolite identification with high-resolution MS, planning of reference standards and review of non-targeted data, stating clearly how certain each assignment is.</p>
-<h2>Writing and training</h2>
-<p>Method write-ups, application notes, technical review and short courses on LC-MS/MS and isotope dilution for lab staff.</p>
-<h2>How a project works</h2>
-<ol>
-<li>You describe the samples, the compounds and the decision the results need to support.</li>
-<li>You receive a written scope, price and timeline.</li>
-<li>Lab work, where needed, is done in your laboratory or a partner laboratory.</li>
-<li>You get a report explaining the results and their limits.</li>
-</ol>
-<h2>Background</h2>
-<p>Experience includes natural products such as hop compounds, their human metabolites and non-targeted analysis of complex mixtures.</p>
-<h2>Get in touch</h2>
-<p>Contact details are coming soon.</p>
+<header class="hero"><div class="wrap">
+  <nav><span class="brand"><img src="assets/images/logo.png" alt="">Nisotopes</span><a class="btn" href="#contact">Get in touch</a></nav>
+  <div class="split">
+    <div>
+      <h1>Mass spectrometry results you can rely on</h1>
+      <p class="lead">LC-MS/MS methods and stable isotope dilution analysis for food, natural product and research labs, backed by 15 years of mass spectrometry experience.</p>
+      <a class="btn" href="#services">See services</a>
+    </div>
+    <svg viewBox="0 0 440 260" role="img" aria-label="Stylized chromatogram with an analyte and internal standard peak">
+      <path d="M0 230H440M0 170H440M0 110H440M0 50H440" stroke="#fff" stroke-opacity=".08"/>
+      <path d="M0 230H70C90 230 95 90 110 90S130 230 150 230H210C232 230 238 25 255 25S278 230 300 230H440" fill="#35e08a" fill-opacity=".14" stroke="#35e08a" stroke-width="3"/>
+      <path d="M0 230H214C234 230 240 100 257 100S280 230 300 230H440" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/>
+    </svg>
+  </div>
+</div></header>
+<main class="wrap">
+<section id="services"><h2>How I can help</h2><div class="grid">
+  <article class="card"><h3>Method development and quantification</h3><p>Targeted LC-MS/MS methods: sample preparation, chromatography, transitions, isotope-labeled internal standards and a validation plan.</p></article>
+  <article class="card"><h3>Troubleshooting and data review</h3><p>A second look at chromatograms, calibration and quality controls, with likely causes and next tests.</p></article>
+  <article class="card"><h3>Metabolites and unknowns</h3><p>High-resolution MS identification and non-targeted data review, stating how certain each assignment is.</p></article>
+  <article class="card"><h3>Writing and training</h3><p>Method write-ups, application notes, technical review and short courses for lab staff.</p></article>
+</div></section>
+<section class="split"><h2>Sound familiar?</h2><ul class="signs">
+  <li>Results drift or disagree with another lab.</li><li>Matrix effects spoil quantification.</li><li>You can’t confidently identify a peak.</li><li>You have the instrument but no time to develop the method.</li>
+</ul></section>
+<section><h2>How a project works</h2><ol class="grid steps">
+  <li>Describe your samples, compounds and the decision the results must support.</li>
+  <li>Receive a written scope, price and timeline.</li>
+  <li>Lab work happens in your laboratory or a partner laboratory.</li>
+  <li>Get a report that explains the results and their limits.</li>
+</ol></section>
 </main>
+<footer id="contact"><div class="wrap"><h2>Let’s talk about your samples</h2><p>Contact details are coming soon.</p><p style="margin-top:2rem"><a href="airstride.html">AirStride, a running wearable in development →</a></p></div></footer>
 </body>
 </html>
